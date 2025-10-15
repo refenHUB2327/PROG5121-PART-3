@@ -1,156 +1,188 @@
-package loginAndRegistration;
+
+package loginandregistration;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+
 
 public class loginAndRegistration extends JFrame {
+    private JPanel loginPanel, registerPanel;
+    private JTextField txtLoginUsername, txtRegFirstName, txtRegLastName, txtRegUsername, txtRegCell;
+    private JPasswordField txtLoginPassword, txtRegPassword;
+    private JButton btnLogin, btnGoToRegister, btnRegister, btnBackToLogin;
+    private Login registeredUser;
 
-    // Registration text fields
-    JTextField txtFirstName, txtLastName, txtUsername, txtCell;
-    JPasswordField txtPassword;
-
-    // Login text fields
-    JTextField loginUsername;
-    JPasswordField loginPassword;
-
-    // Variables to store one user's details
-    String savedFirstName, savedLastName, savedUsername, savedPassword, savedCell;
-
-    // Panels for registration and login
-    JPanel registerPanel, loginPanel;
-
-    // Constructor (runs when the program starts)
     public loginAndRegistration() {
-        setTitle("Login and Registration");   // Title of the window
-        setSize(400, 350);                    // Set size of the window
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Close program when window closes
-        setLocationRelativeTo(null);          // Center the window on screen
+        setTitle("Login & Registration");
+        setSize(350, 400);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setLayout(new CardLayout());
 
-        // Show registration form first
-        showRegistrationForm();
-    }
-
-    // --- Registration Form ---
-    private void showRegistrationForm() {
-        registerPanel = new JPanel();
-        registerPanel.setLayout(new GridLayout(7, 2, 5, 5)); // 7 rows, 2 columns
-
-        // Create text fields
-        txtFirstName = new JTextField();
-        txtLastName = new JTextField();
-        txtUsername = new JTextField();
-        txtPassword = new JPasswordField();
-        txtCell = new JTextField();
-
-        JButton btnRegister = new JButton("Register"); // Register button
-
-        // Add labels and text fields
-        registerPanel.add(new JLabel("First Name:"));
-        registerPanel.add(txtFirstName);
-
-        registerPanel.add(new JLabel("Last Name:"));
-        registerPanel.add(txtLastName);
-
-        registerPanel.add(new JLabel("Username:"));
-        registerPanel.add(txtUsername);
-
-        registerPanel.add(new JLabel("Password:"));
-        registerPanel.add(txtPassword);
-
-        registerPanel.add(new JLabel("Cellphone:"));
-        registerPanel.add(txtCell);
-
-        // Empty label to fill grid space
-        registerPanel.add(new JLabel(""));
-        registerPanel.add(btnRegister);
-
-        // Add registration panel to window
-        add(registerPanel);
-        setVisible(true);
-
-        // Action for Register button
-        btnRegister.addActionListener(e -> registerUser());
-    }
-
-    // --- Login Form ---
-    private void showLoginForm() {
-        // Remove registration panel from window
-        remove(registerPanel);
-
+        // ================== LOGIN PANEL ==================
         loginPanel = new JPanel();
-        loginPanel.setLayout(new GridLayout(4, 2, 5, 5)); // 4 rows, 2 columns
+        loginPanel.setLayout(new BoxLayout(loginPanel, BoxLayout.Y_AXIS));
+        loginPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        // Create login fields
-        loginUsername = new JTextField();
-        loginPassword = new JPasswordField();
+        JLabel lblLoginTitle = new JLabel("Login to QuickChat");
+        lblLoginTitle.setFont(new Font("Arial", Font.BOLD, 16));
+        lblLoginTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton btnLogin = new JButton("Login"); // Login button
+        txtLoginUsername = new JTextField(15);
+        txtLoginUsername.setMaximumSize(new Dimension(200, 30));
+        
+        txtLoginPassword = new JPasswordField(15);
+        txtLoginPassword.setMaximumSize(new Dimension(200, 30));
 
-        // Add labels and fields
+        btnLogin = new JButton("Login");
+        btnGoToRegister = new JButton("Don't have an account? Register");
+
+        loginPanel.add(lblLoginTitle);
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         loginPanel.add(new JLabel("Username:"));
-        loginPanel.add(loginUsername);
-
+        loginPanel.add(txtLoginUsername);
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 10)));
         loginPanel.add(new JLabel("Password:"));
-        loginPanel.add(loginPassword);
-
-        // Empty label
-        loginPanel.add(new JLabel(""));
+        loginPanel.add(txtLoginPassword);
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 20)));
         loginPanel.add(btnLogin);
+        loginPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        loginPanel.add(btnGoToRegister);
 
-        // Add login panel to window
-        add(loginPanel);
-        revalidate(); // Refresh the frame
-        repaint();
+        // ================== REGISTER PANEL ==================
+        registerPanel = new JPanel();
+        registerPanel.setLayout(new BoxLayout(registerPanel, BoxLayout.Y_AXIS));
+        registerPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        // Action for Login button
-        btnLogin.addActionListener(e -> loginUser());
+        JLabel lblRegTitle = new JLabel("Create New Account");
+        lblRegTitle.setFont(new Font("Arial", Font.BOLD, 16));
+        lblRegTitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        txtRegFirstName = new JTextField(15);
+        txtRegFirstName.setMaximumSize(new Dimension(200, 30));
+        
+        txtRegLastName = new JTextField(15);
+        txtRegLastName.setMaximumSize(new Dimension(200, 30));
+        
+        txtRegUsername = new JTextField(15);
+        txtRegUsername.setMaximumSize(new Dimension(200, 30));
+        
+        txtRegPassword = new JPasswordField(15);
+        txtRegPassword.setMaximumSize(new Dimension(200, 30));
+        
+        txtRegCell = new JTextField(15);
+        txtRegCell.setMaximumSize(new Dimension(200, 30));
+
+        btnRegister = new JButton("Register");
+        btnBackToLogin = new JButton("Back to Login");
+
+        registerPanel.add(lblRegTitle);
+        registerPanel.add(Box.createRigidArea(new Dimension(0, 15)));
+        registerPanel.add(new JLabel("First Name:"));
+        registerPanel.add(txtRegFirstName);
+        registerPanel.add(Box.createRigidArea(new Dimension(0, 5)));
+        registerPanel.add(new JLabel("Last Name:"));
+        registerPanel.add(txtRegLastName);
+        registerPanel.add(Box.createRigidArea(new Dimension(0, 5)));
+        registerPanel.add(new JLabel("Username (must contain _ and ≤5 chars):"));
+        registerPanel.add(txtRegUsername);
+        registerPanel.add(Box.createRigidArea(new Dimension(0, 5)));
+        registerPanel.add(new JLabel("Password (8+ chars, capital, number, special):"));
+        registerPanel.add(txtRegPassword);
+        registerPanel.add(Box.createRigidArea(new Dimension(0, 5)));
+        registerPanel.add(new JLabel("Cellphone (+27XXXXXXXXX):"));
+        registerPanel.add(txtRegCell);
+        registerPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        registerPanel.add(btnRegister);
+        registerPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        registerPanel.add(btnBackToLogin);
+
+        // ================== ACTIONS ==================
+        btnLogin.addActionListener(e -> {
+            if (registeredUser != null) {
+                String enteredUser = txtLoginUsername.getText();
+                String enteredPass = new String(txtLoginPassword.getPassword());
+
+                String status = registeredUser.returnLoginStatus(enteredUser, enteredPass);
+                JOptionPane.showMessageDialog(this, status);
+                
+                // If login successful, open chat application
+                if (status.contains("Welcome")) {
+                    openChatApplication();
+                }
+            } else {
+                JOptionPane.showMessageDialog(this, "No user registered yet! Please register first.");
+            }
+        });
+
+        btnGoToRegister.addActionListener(e -> {
+            switchToPanel(registerPanel);
+        });
+
+        btnBackToLogin.addActionListener(e -> {
+            switchToPanel(loginPanel);
+        });
+
+        btnRegister.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String firstName = txtRegFirstName.getText().trim();
+                String lastName = txtRegLastName.getText().trim();
+                String username = txtRegUsername.getText().trim();
+                String password = new String(txtRegPassword.getPassword());
+                String cellphone = txtRegCell.getText().trim();
+                // Validate required fields
+                if (firstName.isEmpty() || lastName.isEmpty() || username.isEmpty() || password.isEmpty() || cellphone.isEmpty()) {
+                    JOptionPane.showMessageDialog(loginAndRegistration.this, "Please fill in all fields!");
+                    return;
+                }
+                registeredUser = new Login(firstName, lastName);
+                String result = registeredUser.registerUser(username, password, cellphone);
+                JOptionPane.showMessageDialog(loginAndRegistration.this, result);
+                if (result.contains("User registered successfully")) {
+                    // Clear registration fields
+                    txtRegFirstName.setText("");
+                    txtRegLastName.setText("");
+                    txtRegUsername.setText("");
+                    txtRegPassword.setText("");
+                    txtRegCell.setText("");
+                    
+                    switchToPanel(loginPanel);
+                }
+            }
+        });
+
+        // Add panels to frame
+        add(loginPanel, "Login");
+        add(registerPanel, "Register");
+
+        switchToPanel(loginPanel); // Start with login
     }
-
-    // --- Handle Registration ---
-    private void registerUser() {
-        // Get text from fields
-        savedFirstName = txtFirstName.getText().trim();
-        savedLastName = txtLastName.getText().trim();
-        savedUsername = txtUsername.getText().trim();
-        savedPassword = new String(txtPassword.getPassword());
-        savedCell = txtCell.getText().trim();
-
-        // Check if any field is empty
-        if (savedFirstName.isEmpty() || savedLastName.isEmpty() || savedUsername.isEmpty() ||
-            savedPassword.isEmpty() || savedCell.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please fill in all fields!");
-            return; // Stop here if fields are empty
-        }
-
-        // Check cellphone number (must start with 0 and be 10 digits)
-        if (!savedCell.matches("0[0-9]{9}")) {
-            JOptionPane.showMessageDialog(this, "Enter a valid SA cellphone number (e.g. 0821234567).");
-            return; // Stop if phone number is wrong
-        }
-
-        // If registration is successful
-        JOptionPane.showMessageDialog(this, "Registration Successful! Now login.");
-
-        // Show login form
-        showLoginForm();
-    }
-
-    // --- FOR LOGIN ---
-    private void loginUser() {
-        // Get login details
-        String user = loginUsername.getText().trim();
-        String pass = new String(loginPassword.getPassword());
-
-        // Check if they match saved registration details
-        if (user.equals(savedUsername) && pass.equals(savedPassword)) {
-            JOptionPane.showMessageDialog(this, "Login Successful! Welcome " + savedFirstName + " " + "savedLastName "+  "it is great to see you");
-        } else {
-            JOptionPane.showMessageDialog(this, "Invalid Username or Password.");
-        }
-    }
-
     
+    private void openChatApplication() {
+        // Create and show the chat application
+        ChatApplication chatApp = new ChatApplication(registeredUser);
+        chatApp.setVisible(true);
+        this.dispose(); // Close login window
+    }
+
+    private void switchToPanel(JPanel panel) {
+        CardLayout cardLayout = (CardLayout) getContentPane().getLayout();
+        
+        if (panel == loginPanel) {
+            cardLayout.show(getContentPane(), "Login");
+        } else {
+            cardLayout.show(getContentPane(), "Register");
+        }
+    }
+
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new loginAndRegistration());
+        SwingUtilities.invokeLater(() -> {
+            new loginAndRegistration().setVisible(true);
+        });
     }
 }
