@@ -1,4 +1,4 @@
-package loginandregistration;
+package prog_assignment;
 
 import java.util.regex.Pattern;
 import java.util.regex.Matcher;
@@ -30,7 +30,7 @@ public class Login {
      */
     public boolean checkPasswordComplexity(String password) {
         // Regex pattern: at least 8 chars, one capital, one number, one special character
-        String passwordPattern = "^(?=.[A-Z])(?=.[0-9])(?=.[!@#$%^&()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$";
+        String passwordPattern = "^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*()_+\\-=\\[\\]{};':\"\\\\|,.<>\\/?]).{8,}$";
         Pattern pattern = Pattern.compile(passwordPattern);
         Matcher matcher = pattern.matcher(password);
         return matcher.matches();

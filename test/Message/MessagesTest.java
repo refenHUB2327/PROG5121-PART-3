@@ -4,7 +4,7 @@ import org.junit.*;
 import static org.junit.Assert.*;
 import java.nio.file.*;
 import java.util.List;
-import loginandregistration.Messages;
+import prog_assignment.Messages;
 
 public class MessagesTest {
 

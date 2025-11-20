@@ -1,6 +1,6 @@
 
 
-import loginandregistration.Login;
+import prog_assignment.Login;
 import org.junit.jupiter.api.Test;
 
 public class LoginTest {

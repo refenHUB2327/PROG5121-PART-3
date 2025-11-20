@@ -1,5 +1,5 @@
 
-package loginandregistration;
+package prog_assignment;
 
 import javax.swing.*;
 import java.awt.*;

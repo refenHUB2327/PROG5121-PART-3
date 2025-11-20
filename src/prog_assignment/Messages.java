@@ -1,4 +1,4 @@
-package loginandregistration;
+package prog_assignment;
 
 import javax.swing.JOptionPane;
 import java.security.MessageDigest;

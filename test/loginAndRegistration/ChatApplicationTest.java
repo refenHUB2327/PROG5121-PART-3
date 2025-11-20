@@ -3,7 +3,7 @@
 package loginAndRegistration;
 
 import java.util.ArrayList;
-import loginandregistration.Login;
+import prog_assignment.Login;
 import org.junit.jupiter.api.Test;
 
 
